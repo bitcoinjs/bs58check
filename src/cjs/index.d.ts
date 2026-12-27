@@ -1,6 +1,7 @@
-declare const _default: {
+declare const bs58check: {
     encode: (payload: Uint8Array | number[]) => string;
     decode: (str: string) => Uint8Array;
     decodeUnsafe: (str: string) => Uint8Array | undefined;
 };
-export default _default;
+export declare const encode: (payload: Uint8Array | number[]) => string, decode: (str: string) => Uint8Array, decodeUnsafe: (str: string) => Uint8Array | undefined;
+export default bs58check;

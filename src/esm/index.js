@@ -5,4 +5,6 @@ import bs58checkBase from './base.js';
 function sha256x2(buffer) {
     return sha256(sha256(buffer));
 }
-export default bs58checkBase(sha256x2);
+var bs58check = bs58checkBase(sha256x2);
+export var encode = bs58check.encode, decode = bs58check.decode, decodeUnsafe = bs58check.decodeUnsafe;
+export default bs58check;
