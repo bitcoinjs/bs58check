@@ -1,8 +1,9 @@
 import bs58check from '../src/esm/index.js'
-import fixtures from './fixtures.json' assert { type: 'json' }
 import tape from 'tape'
+import { readFileSync } from 'fs'
 import { bytesToHex, hexToBytes } from '@noble/hashes/utils'
 
+const fixtures = JSON.parse(readFileSync(new URL('./fixtures.json', import.meta.url), 'utf8'))
 const { decode, decodeUnsafe, encode } = bs58check
 const { valid, invalid } = fixtures
 

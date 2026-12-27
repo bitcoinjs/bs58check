@@ -8,4 +8,8 @@ function sha256x2 (buffer: Uint8Array | string): Uint8Array {
   return sha256(sha256(buffer))
 }
 
-export default bs58checkBase(sha256x2)
+const bs58check = bs58checkBase(sha256x2)
+
+export const { encode, decode, decodeUnsafe } = bs58check
+
+export default bs58check
